@@ -15,83 +15,180 @@ import java.net.URL
 /**
  * Clase encargada de autenticar al usuario mediante JSON-RPC
  */
+
+
+
+//
+//import kotlinx.coroutines.Dispatchers
+//import kotlinx.coroutines.withContext
+//import org.json.JSONObject
+//import java.io.BufferedReader
+//import java.io.InputStreamReader
+//import java.io.OutputStreamWriter
+//import java.io.PrintWriter
+//import java.io.StringWriter
+//import java.net.HttpURLConnection
+//import java.net.URL
+
 class LoginRepository {
 
     suspend fun login(username: String, password: String): Result<LoggedInUser> {
-        return try {
-            // 🔹 URL fija
-            val apiUrl = "https://bk-test.axap.org/jsonrpc"
+        return withContext(Dispatchers.IO) { // 👈 Mueve toda la red a hilo IO
+            try {
+                // 🔹 URL fija
+                val apiUrl = "https://bk-test.axap.org/jsonrpc"
 
-            // 🔹 JSON HARDCODEADO
-            val jsonBody = """
-                {
-                    "jsonrpc": "2.0",
-                    "method": "call",
-                    "params": {
-                        "service": "common",
-                        "method": "authenticate",
-                        "args": [
-                            "ads",
-                            "tcn-1@gmail.com",
-                            "password",
-                            {}
-                        ]
-                    },
-                    "id": 2
+                // 🔹 JSON HARDCODEADO
+                val jsonBody = """
+                    {
+                        "jsonrpc": "2.0",
+                        "method": "call",
+                        "params": {
+                            "service": "common",
+                            "method": "authenticate",
+                            "args": [
+                                "ads",
+                                "tcn-1@gmail.com",
+                                "password",
+                                {}
+                            ]
+                        },
+                        "id": 2
+                    }
+                """.trimIndent()
+
+                // 🔹 Conexión HTTP
+                val url = URL(apiUrl)
+                val conn = (url.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    setRequestProperty("Content-Type", "application/json")
+                    doOutput = true
+                    connectTimeout = 10000
+                    readTimeout = 10000
                 }
-            """.trimIndent()
 
-            // 🔹 Conexión HTTP
-            val url = URL(apiUrl)
-            val conn = (url.openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                setRequestProperty("Content-Type", "application/json")
-                doOutput = true
-                connectTimeout = 10000
-                readTimeout = 10000
+                // 🔹 Enviar JSON
+                OutputStreamWriter(conn.outputStream).use {
+                    it.write(jsonBody)
+                    it.flush()
+                }
+
+                // 🔹 Leer respuesta
+                val response = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
+
+                // 🔹 Parsear respuesta
+                val jsonObject = JSONObject(response)
+                val result = jsonObject.opt("result")
+
+                if (result != null && result != JSONObject.NULL) {
+                    val userId = result.toString().toInt()
+                    Result.Success(LoggedInUser(userId))
+                } else {
+                    Result.Error(Exception("Autenticación fallida"))
+                }
+            } catch (e: Exception) {
+                // 🔹 Construir stack trace detallado
+                val sw = StringWriter()
+                e.printStackTrace(PrintWriter(sw))
+                val stackTraceString = sw.toString()
+
+                val errorMsg = """
+                    🔴 ERROR EN LOGIN 🔴
+                    • Tipo de excepción: ${e::class.java.name}
+                    • Mensaje: ${e.message}
+                    • Causa: ${e.cause}
+                    • StackTrace:
+                    $stackTraceString
+                """.trimIndent()
+
+                println(errorMsg) // Log en consola
+
+                Result.Error(Exception(errorMsg, e))
             }
-
-            // 🔹 Enviar JSON
-            OutputStreamWriter(conn.outputStream).use {
-                it.write(jsonBody)
-                it.flush()
-            }
-
-            // 🔹 Leer respuesta
-            val response = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
-
-            // 🔹 Parsear respuesta
-            val jsonObject = JSONObject(response)
-            val result = jsonObject.opt("result")
-
-            if (result != null && result != JSONObject.NULL) {
-                val userId = result.toString().toInt()
-                Result.Success(LoggedInUser(userId))
-            } else {
-                Result.Error(Exception("Autenticación fallida"))
-            }
-        } catch (e: Exception) {
-            Result.Error(e)
-
-            // 🔹 Construir stack trace detallado
-            val sw = StringWriter()
-            e.printStackTrace(PrintWriter(sw))
-            val stackTraceString = sw.toString()
-
-            val errorMsg = """
-                🔴 ERROR EN LOGIN 🔴
-                • Tipo de excepción: ${e::class.java.name}
-                • Mensaje: ${e.message}
-                • Causa: ${e.cause}
-                • StackTrace:
-                $stackTraceString
-            """.trimIndent()
-
-            println(errorMsg) // Log en consola
-
-            Result.Error(Exception(errorMsg, e))
         }
-        }
+    }
+}
+
+
+
+
+//class LoginRepository {
+//
+//    suspend fun login(username: String, password: String): Result<LoggedInUser> {
+//        return try {
+//            // 🔹 URL fija
+//            val apiUrl = "https://bk-test.axap.org/jsonrpc"
+//
+//            // 🔹 JSON HARDCODEADO
+//            val jsonBody = """
+//                {
+//                    "jsonrpc": "2.0",
+//                    "method": "call",
+//                    "params": {
+//                        "service": "common",
+//                        "method": "authenticate",
+//                        "args": [
+//                            "ads",
+//                            "tcn-1@gmail.com",
+//                            "password",
+//                            {}
+//                        ]
+//                    },
+//                    "id": 2
+//                }
+//            """.trimIndent()
+//
+//            // 🔹 Conexión HTTP
+//            val url = URL(apiUrl)
+//            val conn = (url.openConnection() as HttpURLConnection).apply {
+//                requestMethod = "POST"
+//                setRequestProperty("Content-Type", "application/json")
+//                doOutput = true
+//                connectTimeout = 10000
+//                readTimeout = 10000
+//            }
+//
+//            // 🔹 Enviar JSON
+//            OutputStreamWriter(conn.outputStream).use {
+//                it.write(jsonBody)
+//                it.flush()
+//            }
+//
+//            // 🔹 Leer respuesta
+//            val response = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
+//
+//            // 🔹 Parsear respuesta
+//            val jsonObject = JSONObject(response)
+//            val result = jsonObject.opt("result")
+//
+//            if (result != null && result != JSONObject.NULL) {
+//                val userId = result.toString().toInt()
+//                Result.Success(LoggedInUser(userId))
+//            } else {
+//                Result.Error(Exception("Autenticación fallida"))
+//            }
+//        } catch (e: Exception) {
+//            Result.Error(e)
+//
+//            // 🔹 Construir stack trace detallado
+//            val sw = StringWriter()
+//            e.printStackTrace(PrintWriter(sw))
+//            val stackTraceString = sw.toString()
+//
+//            val errorMsg = """
+//                🔴 ERROR EN LOGIN 🔴
+//                • Tipo de excepción: ${e::class.java.name}
+//                • Mensaje: ${e.message}
+//                • Causa: ${e.cause}
+//                • StackTrace:
+//                $stackTraceString
+//            """.trimIndent()
+//
+//            println(errorMsg) // Log en consola
+//
+//            Result.Error(Exception(errorMsg, e))
+//        }
+//        }
 
 
 
@@ -135,7 +232,7 @@ class LoginRepository {
 //            }
 //        }
 //    }
-}
+//}
 
 
 
