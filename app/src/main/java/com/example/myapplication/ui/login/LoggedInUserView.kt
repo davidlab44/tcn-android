@@ -3,7 +3,17 @@ package com.example.myapplication.ui.login
 /**
  * User details post authentication that is exposed to the UI
  */
+//data class LoggedInUserView(
+//    val displayName: String
+//    //... other data fields that may be accessible to the UI
+//)
+
+//data class LoggedInUserView(
+//    val displayName: String,
+//    val userId: Int // este es el "result" del JSON-RPC
+//)
+
 data class LoggedInUserView(
-    val displayName: String
-    //... other data fields that may be accessible to the UI
+    val displayName: String,
+    val userId: Int
 )

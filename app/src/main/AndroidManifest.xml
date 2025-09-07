@@ -27,6 +27,7 @@
             android:name=".LetterActivity"
             android:exported="false"
             android:theme="@style/Theme.MyApplication" />
+
         <activity
             android:name=".CuentaCobroActivity"
             android:exported="false"
