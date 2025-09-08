@@ -9,33 +9,24 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:title="Cuenta de Cobro Test"/>
+        android:title="Cuenta de Cobro Test"
+        app:layout_collapseMode="pin"/>
 
-    <!-- EditText de prueba -->
+    <!-- EditText más abajo -->
     <EditText
         android:id="@+id/etPrueba"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:hint="Escribe algo..."
-        android:layout_marginTop="?attr/actionBarSize"/>
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="96dp"
+        android:hint="Escribe algo..." />
 
-    <!-- Contenedor vacío para prueba -->
+    <!-- Contenedor para fragmentos u otros -->
     <FrameLayout
         android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="72dp"/> <!-- deja espacio para Toolbar + EditText -->
-
-    <!-- Botón guardar -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabSave"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
-        android:contentDescription="Guardar"
-        app:srcCompat="@android:drawable/ic_menu_save"/>
+        android:layout_marginTop="160dp" />
 
     <!-- Botón logout -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -45,9 +36,141 @@
         android:layout_gravity="bottom|start"
         android:layout_margin="16dp"
         android:contentDescription="Salir"
-        app:srcCompat="@android:drawable/ic_lock_power_off"/>
+        app:srcCompat="@android:drawable/ic_lock_power_off" />
+
+    <!-- Botón generar PDF -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabPdf"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center"
+        android:layout_marginBottom="80dp"
+        android:contentDescription="Generar PDF"
+        app:srcCompat="@android:drawable/ic_menu_edit" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+
+
+
+
+
+    <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="match_parent">-->
+
+<!--    &lt;!&ndash; Toolbar &ndash;&gt;-->
+<!--    <com.google.android.material.appbar.MaterialToolbar-->
+<!--        android:id="@+id/toolbar"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="?attr/actionBarSize"-->
+<!--        android:title="Cuenta de Cobro Test"/>-->
+
+<!--    &lt;!&ndash; EditText de prueba &ndash;&gt;-->
+<!--    <EditText-->
+<!--        android:id="@+id/etPrueba"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:hint="Escribe algo..."-->
+<!--        android:layout_marginTop="?attr/actionBarSize"/>-->
+
+<!--    &lt;!&ndash; Contenedor vacío para prueba &ndash;&gt;-->
+<!--    <FrameLayout-->
+<!--        android:id="@+id/container"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_marginTop="72dp"/> &lt;!&ndash; deja espacio para Toolbar + EditText &ndash;&gt;-->
+
+<!--    &lt;!&ndash; Botón guardar &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabSave"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom|end"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:contentDescription="Guardar"-->
+<!--        app:srcCompat="@android:drawable/ic_menu_save"/>-->
+
+<!--    &lt;!&ndash; Botón logout &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabLogout"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom|start"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:contentDescription="Salir"-->
+<!--        app:srcCompat="@android:drawable/ic_lock_power_off"/>-->
+
+<!--    &lt;!&ndash; Botón generar PDF &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabPdf"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom|center"-->
+<!--        android:layout_marginBottom="80dp"-->
+<!--        android:contentDescription="Generar PDF"-->
+<!--        app:srcCompat="@android:drawable/ic_menu_edit"/>-->
+<!--    &lt;!&ndash; ic_menu_edit es genérico (crear/ejecutar); puedes cambiarlo &ndash;&gt;-->
+
+<!--</androidx.coordinatorlayout.widget.CoordinatorLayout>-->
+
+
+
+
+    <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="match_parent">-->
+
+<!--    &lt;!&ndash; Toolbar &ndash;&gt;-->
+<!--    <com.google.android.material.appbar.MaterialToolbar-->
+<!--        android:id="@+id/toolbar"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="?attr/actionBarSize"-->
+<!--        android:title="Cuenta de Cobro Test"/>-->
+
+<!--    &lt;!&ndash; EditText de prueba &ndash;&gt;-->
+<!--    <EditText-->
+<!--        android:id="@+id/etPrueba"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:hint="Escribe algo..."-->
+<!--        android:layout_marginTop="?attr/actionBarSize"/>-->
+
+<!--    &lt;!&ndash; Contenedor vacío para prueba &ndash;&gt;-->
+<!--    <FrameLayout-->
+<!--        android:id="@+id/container"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_marginTop="72dp"/> &lt;!&ndash; deja espacio para Toolbar + EditText &ndash;&gt;-->
+
+<!--    &lt;!&ndash; Botón guardar &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabSave"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom|end"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:contentDescription="Guardar"-->
+<!--        app:srcCompat="@android:drawable/ic_menu_save"/>-->
+
+<!--    &lt;!&ndash; Botón logout &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabLogout"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom|start"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:contentDescription="Salir"-->
+<!--        app:srcCompat="@android:drawable/ic_lock_power_off"/>-->
+
+<!--</androidx.coordinatorlayout.widget.CoordinatorLayout>-->
 
 
     <!--<?xml version="1.0" encoding="utf-8"?>-->

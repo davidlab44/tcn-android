@@ -5,81 +5,185 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.myapplication.databinding.ActivityCuentaCobroBinding
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
-
-
-
+import android.text.Editable
+import android.text.TextWatcher
+import kotlinx.coroutines.launch
 
 class CuentaCobroActivity : AppCompatActivity() {
     private var db: AppDatabase? = null
     private var userDao: UserDao? = null
     private lateinit var binding: ActivityCuentaCobroBinding
-    //private lateinit var db: AppDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityCuentaCobroBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         setSupportActionBar(binding.toolbar)
 
-        // 🔹 Inicializamos Room
-        //db = AppDatabase.getDatabase(this)
+        // Inicializar DB y DAO
+        db = AppDatabase.getDatabase(this)
+        userDao = db?.userDao()
 
-//        db = AppDatabase.getDatabase(this)!!
-//        Log.d("CuentaCobroActivity", "Base de datos room")
-//        Log.d("CuentaCobroActivity", "Base de datos room"+db)
-
-
-        // 🔹 Botón Save: inserta datos hardcodeados
-        binding.fabSave.setOnClickListener {
-
-                db = AppDatabase.getDatabase(this)
-
-                if (db != null) {
-                    userDao = db!!.userDao()
-                    Log.d("MainActivity", "Base de datos creada correctamente")
-                } else {
-                    Toast.makeText(this, "Error al crear la base de datos", Toast.LENGTH_LONG).show()
-                    //return
-                }
-
-                // 🔹 Insertar un usuario por defecto
-                lifecycleScope.launch {
-                    try {
-                        userDao?.insert(User()) // userName = "Lyian"
-                        val lista = userDao?.getAll() ?: emptyList()
-                        Log.d("MainActivity", "Usuarios en DB: ${lista.size} -> ${lista.map { it.userName }}")
-                    } catch (e: Exception) {
-                        Log.e("MainActivity", "Error al usar la DB", e)
-                    }
-                }
-//            // Datos hardcodeados
-//            val cuentaCobro = CuentaCobro(
-//                id = 1,
-//                nombre = "Juan Pérez",
-//                cedula = "123456789",
-//                empresa = "Mi Empresa S.A.S.",
-//                nit = "900123456-7",
-//                valor = "500000",
-//                concepto = "Servicio de consultoría"
-//            )
-
-//            // Guardar en DB en background
-//            lifecycleScope.launch {
-//                db.cuentaCobroDao().insertCuentaCobro(cuentaCobro)
-//            }
-
-            //Snackbar.make(binding.root, "Datos insertados hardcodeados", Snackbar.LENGTH_SHORT).show()
+        if (db != null) {
+            Log.d("CuentaCobroActivity", "Base de datos inicializada")
+        } else {
+            Toast.makeText(this, "Error al crear la base de datos", Toast.LENGTH_LONG).show()
         }
 
-        // 🔹 Botón Logout cierra la Activity
+        // 🔹 Cargar último registro al abrir
+        lifecycleScope.launch {
+            try {
+                val lista = userDao?.getAll() ?: emptyList()
+                val ultimoUsuario = lista.lastOrNull() // Tomar el último
+                val textoInicial = ultimoUsuario?.userName ?: "Lyian"
+                binding.etPrueba.setText(textoInicial)
+                Log.d("CuentaCobroActivity", "Texto cargado: $textoInicial")
+            } catch (e: Exception) {
+                Log.e("CuentaCobroActivity", "Error al cargar datos", e)
+            }
+        }
+
+        // 🔹 Guardar automáticamente al cambiar texto
+        binding.etPrueba.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+            override fun afterTextChanged(editable: Editable?) {
+                val texto = editable.toString()
+                lifecycleScope.launch {
+                    try {
+                        val user = User(userName = texto)
+                        userDao?.insert(user)
+                        Log.d("CuentaCobroActivity", "Guardado automáticamente: $texto")
+                    } catch (e: Exception) {
+                        Log.e("CuentaCobroActivity", "Error al guardar", e)
+                    }
+                }
+            }
+        })
+
+        // 🔹 Botón Logout
         binding.fabLogout.setOnClickListener {
             finish()
         }
+
+        // 🔹 Botón Generar PDF
+        val fabPdf = findViewById<FloatingActionButton>(R.id.fabPdf)
+        fabPdf.setOnClickListener {
+            Toast.makeText(this, "Generando documento", Toast.LENGTH_SHORT).show()
+        }
     }
 }
+
+
+
+
+
+//
+//class CuentaCobroActivity : AppCompatActivity() {
+//    private var db: AppDatabase? = null
+//    private var userDao: UserDao? = null
+//    private lateinit var binding: ActivityCuentaCobroBinding
+//
+//    override fun onCreate(savedInstanceState: Bundle?) {
+//        super.onCreate(savedInstanceState)
+//        binding = ActivityCuentaCobroBinding.inflate(layoutInflater)
+//        setContentView(binding.root)
+//        setSupportActionBar(binding.toolbar)
+//
+//        // Inicializar DB y DAO
+//        db = AppDatabase.getDatabase(this)
+//        userDao = db?.userDao()
+//
+//        if (db != null) {
+//            Log.d("CuentaCobroActivity", "Base de datos inicializada")
+//        } else {
+//            Toast.makeText(this, "Error al crear la base de datos", Toast.LENGTH_LONG).show()
+//        }
+//
+//
+//        binding.etPrueba.addTextChangedListener(object : TextWatcher {
+//            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+//
+//            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+//
+//            override fun afterTextChanged(editable: Editable?) {
+//                val texto = editable.toString()
+//                lifecycleScope.launch {
+//                    try {
+//                        val user = User(userName = texto)
+//                        userDao?.insert(user)
+//                        Log.d("CuentaCobroActivity", "Guardado automáticamente: $texto")
+//                    } catch (e: Exception) {
+//                        Log.e("CuentaCobroActivity", "Error al guardar", e)
+//                    }
+//                }
+//            }
+//        })
+//
+//        // 🔹 Botón Logout
+//        binding.fabLogout.setOnClickListener {
+//            finish()
+//        }
+//
+//        // 🔹 Botón Generar PDF
+//        val fabPdf = findViewById<FloatingActionButton>(R.id.fabPdf)
+//        fabPdf.setOnClickListener {
+//            Toast.makeText(this, "Generando documento", Toast.LENGTH_SHORT).show()
+//        }
+//    }
+//}
+
+
+
+//
+//
+//class CuentaCobroActivity : AppCompatActivity() {
+//    private var db: AppDatabase? = null
+//    private var userDao: UserDao? = null
+//    private lateinit var binding: ActivityCuentaCobroBinding
+//
+//    override fun onCreate(savedInstanceState: Bundle?) {
+//        super.onCreate(savedInstanceState)
+//        binding = ActivityCuentaCobroBinding.inflate(layoutInflater)
+//        setContentView(binding.root)
+//        setSupportActionBar(binding.toolbar)
+//        binding.fabSave.setOnClickListener {
+//
+//                db = AppDatabase.getDatabase(this)
+//
+//                if (db != null) {
+//                    userDao = db!!.userDao()
+//                    Log.d("MainActivity", "Base de datos creada correctamente")
+//                } else {
+//                    Toast.makeText(this, "Error al crear la base de datos", Toast.LENGTH_LONG).show()
+//                }
+//                lifecycleScope.launch {
+//                    try {
+//                        userDao?.insert(User()) // userName = "Lyian"
+//                        val lista = userDao?.getAll() ?: emptyList()
+//                        Log.d("MainActivity", "Usuarios en DB: ${lista.size} -> ${lista.map { it.userName }}")
+//                    } catch (e: Exception) {
+//                        Log.e("MainActivity", "Error al usar la DB", e)
+//                    }
+//                }
+//        }
+//
+//        // 🔹 Botón Logout cierra la Activity
+//        binding.fabLogout.setOnClickListener {
+//            finish()
+//        }
+//
+//        val fabPdf = findViewById<FloatingActionButton>(R.id.fabPdf)
+//
+//        fabPdf.setOnClickListener {
+//            Toast.makeText(this, "Generando documento", Toast.LENGTH_SHORT).show()
+//        }
+//    }
+//}
 
 
 

@@ -41,6 +41,7 @@ abstract class AppDatabase : RoomDatabase() {
 
 
 
+
 //@Database(entities = [CuentaCobro::class ], version = 9)
 //abstract class RecipeDatabase: RoomDatabase() {
 //    abstract fun cuentaCobroDao(): CuentaCobroDao
