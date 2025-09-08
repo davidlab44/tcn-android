@@ -1,22 +1,21 @@
 package com.example.myapplication
-import AppDatabase
-import CuentaCobro
 import android.os.Bundle
+import android.util.Log
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.findNavController
-import androidx.navigation.ui.AppBarConfiguration
-import androidx.navigation.ui.navigateUp
-import androidx.navigation.ui.setupActionBarWithNavController
 import com.example.myapplication.databinding.ActivityCuentaCobroBinding
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
-class CuentaCobroActivity : AppCompatActivity() {
 
-    private lateinit var appBarConfiguration: AppBarConfiguration
+
+
+class CuentaCobroActivity : AppCompatActivity() {
+    private var db: AppDatabase? = null
+    private var userDao: UserDao? = null
     private lateinit var binding: ActivityCuentaCobroBinding
-    private lateinit var db: AppDatabase
+    //private lateinit var db: AppDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,99 +23,135 @@ class CuentaCobroActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbar)
-        val navController = findNavController(R.id.nav_host_fragment_content_cuenta_cobro)
-        appBarConfiguration = AppBarConfiguration(navController.graph)
-        setupActionBarWithNavController(navController, appBarConfiguration)
 
-        db = AppDatabase.getDatabase(this)
+        // 🔹 Inicializamos Room
+        //db = AppDatabase.getDatabase(this)
 
-        // 🔹 Cargar datos guardados
-//        lifecycleScope.launch {
-//            val datos = db.cuentaCobroDao().getCuentaCobro()
-//            datos?.let {
-//                binding.contentCuentaCobro.etNombre.setText(it.nombre)
-//                binding.contentCuentaCobro.etCedula.setText(it.cedula)
-//                binding.contentCuentaCobro.etEmpresa.setText(it.empresa)
-//                binding.contentCuentaCobro.etNit.setText(it.nit)
-//                binding.contentCuentaCobro.etValor.setText(it.valor)
-//                binding.contentCuentaCobro.etConcepto.setText(it.concepto)
-//            }
-//        }
+//        db = AppDatabase.getDatabase(this)!!
+//        Log.d("CuentaCobroActivity", "Base de datos room")
+//        Log.d("CuentaCobroActivity", "Base de datos room"+db)
 
-//        // 🔹 Guardar datos al presionar FAB
-//        binding.fab.setOnClickListener { view ->
+
+        // 🔹 Botón Save: inserta datos hardcodeados
+        binding.fabSave.setOnClickListener {
+
+                db = AppDatabase.getDatabase(this)
+
+                if (db != null) {
+                    userDao = db!!.userDao()
+                    Log.d("MainActivity", "Base de datos creada correctamente")
+                } else {
+                    Toast.makeText(this, "Error al crear la base de datos", Toast.LENGTH_LONG).show()
+                    //return
+                }
+
+                // 🔹 Insertar un usuario por defecto
+                lifecycleScope.launch {
+                    try {
+                        userDao?.insert(User()) // userName = "Lyian"
+                        val lista = userDao?.getAll() ?: emptyList()
+                        Log.d("MainActivity", "Usuarios en DB: ${lista.size} -> ${lista.map { it.userName }}")
+                    } catch (e: Exception) {
+                        Log.e("MainActivity", "Error al usar la DB", e)
+                    }
+                }
+//            // Datos hardcodeados
 //            val cuentaCobro = CuentaCobro(
-//                nombre = binding.contentCuentaCobro.etNombre.text.toString(),
-//                cedula = binding.contentCuentaCobro.etCedula.text.toString(),
-//                empresa = binding.contentCuentaCobro.etEmpresa.text.toString(),
-//                nit = binding.contentCuentaCobro.etNit.text.toString(),
-//                valor = binding.contentCuentaCobro.etValor.text.toString(),
-//                concepto = binding.contentCuentaCobro.etConcepto.text.toString()
+//                id = 1,
+//                nombre = "Juan Pérez",
+//                cedula = "123456789",
+//                empresa = "Mi Empresa S.A.S.",
+//                nit = "900123456-7",
+//                valor = "500000",
+//                concepto = "Servicio de consultoría"
 //            )
-//
+
+//            // Guardar en DB en background
 //            lifecycleScope.launch {
 //                db.cuentaCobroDao().insertCuentaCobro(cuentaCobro)
 //            }
-//
-//            Snackbar.make(view, "Datos guardados", Snackbar.LENGTH_LONG).show()
-//        }
-    }
 
-    override fun onSupportNavigateUp(): Boolean {
-        val navController = findNavController(R.id.nav_host_fragment_content_cuenta_cobro)
-        return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
+            //Snackbar.make(binding.root, "Datos insertados hardcodeados", Snackbar.LENGTH_SHORT).show()
+        }
+
+        // 🔹 Botón Logout cierra la Activity
+        binding.fabLogout.setOnClickListener {
+            finish()
+        }
     }
 }
 
 
 
-
-
-
-
-
-
-
-
-
-//package com.example.myapplication
-//
-//import android.os.Bundle
-//import com.google.android.material.snackbar.Snackbar
-//import androidx.appcompat.app.AppCompatActivity
-//import androidx.navigation.findNavController
-//import androidx.navigation.ui.AppBarConfiguration
-//import androidx.navigation.ui.navigateUp
-//import androidx.navigation.ui.setupActionBarWithNavController
-//import com.example.myapplication.databinding.ActivityCuentaCobroBinding
 //
 //class CuentaCobroActivity : AppCompatActivity() {
 //
-//    private lateinit var appBarConfiguration: AppBarConfiguration
 //    private lateinit var binding: ActivityCuentaCobroBinding
+//    private lateinit var db: AppDatabase
 //
 //    override fun onCreate(savedInstanceState: Bundle?) {
 //        super.onCreate(savedInstanceState)
-//
 //        binding = ActivityCuentaCobroBinding.inflate(layoutInflater)
 //        setContentView(binding.root)
 //
 //        setSupportActionBar(binding.toolbar)
 //
-//        val navController = findNavController(R.id.nav_host_fragment_content_cuenta_cobro)
-//        appBarConfiguration = AppBarConfiguration(navController.graph)
-//        setupActionBarWithNavController(navController, appBarConfiguration)
+//        db = AppDatabase.getDatabase(this)
 //
-//        binding.fab.setOnClickListener { view ->
-//            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-//                .setAction("Action", null)
-//                .setAnchorView(R.id.fab).show()
+//        binding.fabSave.setOnClickListener { view ->
+//            val texto = binding.etPrueba.text.toString()
+//
+//            // 🔹 Guardar en Room
+//            val cuentaCobro = CuentaCobro(
+//                id = 1,              // siempre un solo registro
+//                nombre = texto,       // el texto ingresado
+//                cedula = "",
+//                empresa = "",
+//                nit = "",
+//                valor = "",
+//                concepto = ""
+//            )
+//
+//            // Guardar en la DB en background
+//            lifecycleScope.launch {
+//                db.cuentaCobroDao().insertCuentaCobro(cuentaCobro)
+//            }
+//
+//            Snackbar.make(binding.root, "Texto guardado: $texto", Snackbar.LENGTH_SHORT).show()
+//        }
+//
+//        // 🔹 Botón Logout cierra la Activity
+//        binding.fabLogout.setOnClickListener {
+//            finish()
 //        }
 //    }
+//}
+
+
 //
-//    override fun onSupportNavigateUp(): Boolean {
-//        val navController = findNavController(R.id.nav_host_fragment_content_cuenta_cobro)
-//        return navController.navigateUp(appBarConfiguration)
-//                || super.onSupportNavigateUp()
+//
+//class CuentaCobroActivity : AppCompatActivity() {
+//
+//    private lateinit var binding: ActivityCuentaCobroBinding
+//
+//    override fun onCreate(savedInstanceState: Bundle?) {
+//        super.onCreate(savedInstanceState)
+//        // Inflamos el layout de prueba sin EditText
+//        binding = ActivityCuentaCobroBinding.inflate(layoutInflater)
+//        setContentView(binding.root)
+//
+//        setSupportActionBar(binding.toolbar)
+//
+//        binding.fabSave.setOnClickListener {
+//            val texto = binding.etPrueba.text.toString()
+//            Snackbar.make(binding.root, "Texto ingresado: $texto", Snackbar.LENGTH_SHORT).show()
+//        }
+//
+//        // 🔹 Botón Logout cierra la Activity
+//        binding.fabLogout.setOnClickListener {
+//            finish()
+//        }
 //    }
 //}
+
+

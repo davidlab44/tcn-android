@@ -1,10 +1,46 @@
+package com.example.myapplication
 import androidx.room.*
+
+
 
 @Dao
 interface CuentaCobroDao {
-    @Query("SELECT * FROM cuenta_cobro WHERE id = 1 LIMIT 1")
-    suspend fun getCuentaCobro(): CuentaCobro?
+    @Query("SELECT * FROM cuenta_cobro")
+    suspend fun getAll(): List<CuentaCobro>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertCuentaCobro(cuentaCobro: CuentaCobro)
+    suspend fun insert(cuenta: CuentaCobro)
 }
+
+
+//@Dao
+//interface CuentaCobroDao {
+//
+//
+//    @Query("SELECT * FROM cuenta_cobro")
+//    suspend fun getCuentaCobro(): CuentaCobro?
+//
+//
+//    @Insert(onConflict = OnConflictStrategy.REPLACE)
+//    suspend fun insertCuentaCobro(cuentaCobro: CuentaCobro)
+//}
+
+
+
+
+
+
+
+
+
+
+//import androidx.room.*
+//
+//@Dao
+//interface CuentaCobroDao {
+//    @Query("SELECT * FROM cuenta_cobro WHERE id = 1 LIMIT 1")
+//    suspend fun getCuentaCobro(): CuentaCobro?
+//
+//    @Insert(onConflict = OnConflictStrategy.REPLACE)
+//    suspend fun insertCuentaCobro(cuentaCobro: CuentaCobro)
+//}

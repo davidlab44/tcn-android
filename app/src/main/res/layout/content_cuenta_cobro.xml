@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/content_cuenta_cobro"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    tools:context=".CuentaCobroActivity">
+    android:padding="8dp">
 
     <EditText
         android:id="@+id/etNombre"
@@ -49,69 +46,120 @@
 
 
 
-
-
-
     <!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    xmlns:tools="http://schemas.android.com/tools"-->
+<!--    android:id="@+id/content_cuenta_cobro"-->
 <!--    android:layout_width="match_parent"-->
 <!--    android:layout_height="match_parent"-->
-<!--    android:padding="16dp">-->
+<!--    android:orientation="vertical"-->
+<!--    android:padding="16dp"-->
+<!--    tools:context=".CuentaCobroActivity">-->
 
-<!--    <LinearLayout-->
+<!--    <EditText-->
+<!--        android:id="@+id/etNombre"-->
 <!--        android:layout_width="match_parent"-->
 <!--        android:layout_height="wrap_content"-->
-<!--        android:orientation="vertical"-->
-<!--        android:gravity="center_horizontal">-->
+<!--        android:hint="Nombre" />-->
 
-<!--        <EditText-->
-<!--            android:id="@+id/etNombre"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:hint="Tu nombre y apellidos"-->
-<!--            android:inputType="textPersonName"-->
-<!--            android:layout_marginBottom="12dp" />-->
+<!--    <EditText-->
+<!--        android:id="@+id/etCedula"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="Cédula" />-->
 
-<!--        <EditText-->
-<!--            android:id="@+id/etCedula"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:hint="Número de cédula"-->
-<!--            android:inputType="number"-->
-<!--            android:layout_marginBottom="12dp" />-->
+<!--    <EditText-->
+<!--        android:id="@+id/etEmpresa"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="Empresa" />-->
 
-<!--        <EditText-->
-<!--            android:id="@+id/etEmpresa"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:hint="Nombre legal de la empresa"-->
-<!--            android:inputType="textPersonName"-->
-<!--            android:layout_marginBottom="12dp" />-->
+<!--    <EditText-->
+<!--        android:id="@+id/etNit"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="NIT" />-->
 
-<!--        <EditText-->
-<!--            android:id="@+id/etNit"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:hint="NIT (empresa)"-->
-<!--            android:inputType="text"-->
-<!--            android:layout_marginBottom="12dp" />-->
+<!--    <EditText-->
+<!--        android:id="@+id/etValor"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="Valor" />-->
 
-<!--        <EditText-->
-<!--            android:id="@+id/etValor"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:hint="Valor (COP)"-->
-<!--            android:inputType="numberDecimal"-->
-<!--            android:layout_marginBottom="12dp" />-->
+<!--    <EditText-->
+<!--        android:id="@+id/etConcepto"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:hint="Concepto" />-->
 
-<!--        <EditText-->
-<!--            android:id="@+id/etConcepto"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:hint="Concepto"-->
-<!--            android:inputType="textMultiLine"-->
-<!--            android:maxLength="256"-->
-<!--            android:layout_marginBottom="12dp" />-->
+<!--</LinearLayout>-->
 
-<!--    </LinearLayout>-->
-<!--</ScrollView>-->
+
+
+
+
+
+<!--    &lt;!&ndash;<?xml version="1.0" encoding="utf-8"?>&ndash;&gt;-->
+<!--&lt;!&ndash;<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"&ndash;&gt;-->
+<!--&lt;!&ndash;    android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;    android:layout_height="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;    android:padding="16dp">&ndash;&gt;-->
+
+<!--&lt;!&ndash;    <LinearLayout&ndash;&gt;-->
+<!--&lt;!&ndash;        android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;        android:layout_height="wrap_content"&ndash;&gt;-->
+<!--&lt;!&ndash;        android:orientation="vertical"&ndash;&gt;-->
+<!--&lt;!&ndash;        android:gravity="center_horizontal">&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <EditText&ndash;&gt;-->
+<!--&lt;!&ndash;            android:id="@+id/etNombre"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_height="wrap_content"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:hint="Tu nombre y apellidos"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:inputType="textPersonName"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_marginBottom="12dp" />&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <EditText&ndash;&gt;-->
+<!--&lt;!&ndash;            android:id="@+id/etCedula"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_height="wrap_content"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:hint="Número de cédula"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:inputType="number"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_marginBottom="12dp" />&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <EditText&ndash;&gt;-->
+<!--&lt;!&ndash;            android:id="@+id/etEmpresa"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_height="wrap_content"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:hint="Nombre legal de la empresa"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:inputType="textPersonName"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_marginBottom="12dp" />&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <EditText&ndash;&gt;-->
+<!--&lt;!&ndash;            android:id="@+id/etNit"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_height="wrap_content"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:hint="NIT (empresa)"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:inputType="text"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_marginBottom="12dp" />&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <EditText&ndash;&gt;-->
+<!--&lt;!&ndash;            android:id="@+id/etValor"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_height="wrap_content"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:hint="Valor (COP)"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:inputType="numberDecimal"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_marginBottom="12dp" />&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <EditText&ndash;&gt;-->
+<!--&lt;!&ndash;            android:id="@+id/etConcepto"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_width="match_parent"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_height="wrap_content"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:hint="Concepto"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:inputType="textMultiLine"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:maxLength="256"&ndash;&gt;-->
+<!--&lt;!&ndash;            android:layout_marginBottom="12dp" />&ndash;&gt;-->
+
+<!--&lt;!&ndash;    </LinearLayout>&ndash;&gt;-->
+<!--&lt;!&ndash;</ScrollView>&ndash;&gt;-->
