@@ -1,16 +1,17 @@
-package com.example.myapplication
-import androidx.room.*
-
-
-
-@Dao
-interface CuentaCobroDao {
-    @Query("SELECT * FROM cuenta_cobro")
-    suspend fun getAll(): List<CuentaCobro>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(cuenta: CuentaCobro)
-}
+//package com.example.myapplication
+//import androidx.room.*
+//
+//
+//
+//@Dao
+//interface UserDao {
+//    @Query("SELECT * FROM cuenta_cobro")
+//    suspend fun getAll(): List<User>
+//
+//    @Insert(onConflict = OnConflictStrategy.REPLACE)
+//    suspend fun insert(user: User): Long   // 🔹 DEVUELVE ID
+//}
+//
 
 
 //@Dao
