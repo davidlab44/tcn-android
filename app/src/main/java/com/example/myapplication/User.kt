@@ -7,6 +7,12 @@ import androidx.room.PrimaryKey
 data class User(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val userName: String = "Lyian"
+    val userName: String = "Lyian",
+    val cedula: String = "1234567890",
+    val companyName: String = "Walltech",
+    val companyNit: String = "987654321",
+    val concepto: String = "",
+    val valor: String = "",
+    val medioDePago: String = "",
 )
 

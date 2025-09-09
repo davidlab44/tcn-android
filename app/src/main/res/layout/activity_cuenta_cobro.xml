@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -10,45 +11,148 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:title="Cuenta de Cobro Test"
+        android:titleTextColor="@android:color/white"
         app:layout_collapseMode="pin"/>
 
-    <!-- 🔹 Texto con ID del registro -->
+    <!-- Texto con ID del registro -->
     <TextView
         android:id="@+id/tvConsecutivo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:text="Consecutivo: 0"
-        android:textSize="18sp"
+        android:textSize="16sp"
         android:textStyle="bold"
         android:layout_gravity="top|end"
         android:textColor="@android:color/black"/>
 
-    <!-- EditText más abajo -->
-    <EditText
-        android:id="@+id/etPrueba"
+    <!-- Contenedor de formulario -->
+    <LinearLayout
+        android:id="@+id/formContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="80dp"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="96dp"
-        android:hint="Escribe algo..." />
+        android:gravity="center_horizontal">
 
-    <!-- Contenedor -->
+        <!-- EditText 1: Nombres y Apellidos -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_marginBottom="16dp"
+            android:hint="Nombres y Apellidos">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPrueba"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- EditText 2-->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:hint="Nro. Cedula">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCedula"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- EditText 3: Nombre de la Empresa -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:hint="Nombre de la Empresa">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCompanyName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- EditText-->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:hint="Nit / Ced">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCompanyNit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- EditText-->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:hint="Concepto: (describa el trabajo realizado)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etConcepto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- EditText-->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:hint="Valor $ ">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etValor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- EditText-->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:hint="Medio de pago y Nro.  Ej: HUBank cuenta: 1654845557">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMedioDePago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- Contenedor dinámico -->
     <FrameLayout
         android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="160dp" />
+        android:layout_marginTop="240dp" />
 
     <!-- Botón generar PDF -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabPdf"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center"
-        android:layout_marginBottom="80dp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="16dp"
         android:contentDescription="Generar PDF"
-        app:srcCompat="@android:drawable/ic_menu_edit" />
+        app:srcCompat="@drawable/baseline_file_open_24" />
 
     <!-- Botón compartir -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -61,6 +165,81 @@
         app:srcCompat="@android:drawable/ic_menu_share" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+
+    <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="match_parent">-->
+
+<!--    &lt;!&ndash; Toolbar &ndash;&gt;-->
+<!--    <com.google.android.material.appbar.MaterialToolbar-->
+<!--        android:id="@+id/toolbar"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="?attr/actionBarSize"-->
+<!--        android:title="Cuenta de Cobro Test"-->
+<!--        app:layout_collapseMode="pin"/>-->
+
+<!--    &lt;!&ndash; 🔹 Texto con ID del registro &ndash;&gt;-->
+<!--    <TextView-->
+<!--        android:id="@+id/tvConsecutivo"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:text="Consecutivo: 0"-->
+<!--        android:textSize="18sp"-->
+<!--        android:textStyle="bold"-->
+<!--        android:layout_gravity="top|end"-->
+<!--        android:textColor="@android:color/black"/>-->
+
+<!--    &lt;!&ndash; EditText más abajo &ndash;&gt;-->
+<!--    <EditText-->
+<!--        android:id="@+id/etPrueba"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginHorizontal="16dp"-->
+<!--        android:layout_marginTop="96dp"-->
+<!--        android:hint="Nombres y apellidos" />-->
+
+<!--    &lt;!&ndash; EditText más abajo &ndash;&gt;-->
+<!--    <EditText-->
+<!--        android:id="@+id/etCompanyName"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginHorizontal="16dp"-->
+<!--        android:layout_marginTop="96dp"-->
+<!--        android:hint="Nombre de la Empresa" />-->
+
+<!--    &lt;!&ndash; Contenedor &ndash;&gt;-->
+<!--    <FrameLayout-->
+<!--        android:id="@+id/container"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_marginTop="160dp" />-->
+
+<!--    &lt;!&ndash; Botón generar PDF &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabPdf"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom|center"-->
+<!--        android:layout_marginBottom="80dp"-->
+<!--        android:contentDescription="Generar PDF"-->
+<!--        app:srcCompat="@android:drawable/ic_menu_edit" />-->
+
+<!--    &lt;!&ndash; Botón compartir &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabShare"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="bottom|end"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:contentDescription="Compartir"-->
+<!--        app:srcCompat="@android:drawable/ic_menu_share" />-->
+
+<!--</androidx.coordinatorlayout.widget.CoordinatorLayout>-->
 
 
 
